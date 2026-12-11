@@ -123,13 +123,13 @@ Both sides show the neighbor Established. R1 received 0 prefixes from R3, and R3
 
 `*>` marks the /22 as valid and best, and it is the only prefix advertised. The three /24s are `s>`: suppressed, so they stay in R1's table but are not sent to R3.
 
-![R1 Null0 route](screenshots/12-ip-routetoR1-IPs.png)
+![R1 Null0 route](screenshots/)
 
 R1 installs the aggregate as a locally generated route pointing to Null0. Traffic to addresses inside the /22 that no specific route covers is dropped there.
 
 ### 5. R3 receives the /22
 
-![R3 next hop resolution](screenshots/12-r3-next-hop-resolution.png)
+![R3 next hop resolution](screenshots/12-ip-routetoR1-IPs.png)
 
 R3's route to 10.10.0.0/22 is learned over eBGP with next hop 192.168.12.4. Multihop does not change the next hop, so it is R1's own address. R3 can resolve it only because it has a static route to 192.168.12.0/24 via R2 (192.168.21.3).
 
