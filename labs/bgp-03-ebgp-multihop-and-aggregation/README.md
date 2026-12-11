@@ -94,7 +94,7 @@ ip route 10.10.0.0 255.255.252.0 192.168.12.4
 
 R1 (192.168.12.4) sends a SYN to 192.168.21.5 on port 179. R3 has no neighbor statement for R1, so it answers RST, ACK.
 
-![R1 neighbor idle](screenshots/3-R3-R1idle .png)
+![R1 neighbor idle](screenshots/3-R3-R1idle.png)
 
 R1's view of the neighbor: Idle, 0 connections established, no active TCP connection.
 
