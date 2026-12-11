@@ -90,7 +90,7 @@ ip route 10.10.0.0 255.255.252.0 192.168.12.4
 
 ### 1. R3 refuses the connection before it is configured
 
-![SYN and RST](screenshots/02-r3-refuses-syn.png)
+![SYN and RST](screenshots/1-first-wire-ebgp.png)
 
 R1 (192.168.12.4) sends a SYN to 192.168.21.5 on port 179. R3 has no neighbor statement for R1, so it answers RST, ACK.
 
