@@ -149,7 +149,7 @@ R2 has no route to the 10.10 networks. BGP never told it about them because R2 d
 
 After adding the static route on R2, the routing table shows 10.10.0.0/22 via 192.168.12.4.
 
-![Ping success](screenshots/16-r3-ping-success.png)
+![Ping success](screenshots/11-R3-ping-success.png)
 
 The ping from R3 to 10.10.1.1 succeeds, and the traceroute goes through R2 (192.168.21.3) to R1 (192.168.12.4).
 
