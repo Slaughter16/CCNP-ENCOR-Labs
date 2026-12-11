@@ -119,7 +119,7 @@ Both sides show the neighbor Established. R1 received 0 prefixes from R3, and R3
 
 ### 4. Aggregation on R1
 
-![R1 BGP table](screenshots/10-r1-bgp-table-suppressed.png)
+![R1 BGP table](screenshots/6-sh-ip-bgp-r1-afternetwork.png)
 
 `*>` marks the /22 as valid and best, and it is the only prefix advertised. The three /24s are `s>`: suppressed, so they stay in R1's table but are not sent to R3.
 
