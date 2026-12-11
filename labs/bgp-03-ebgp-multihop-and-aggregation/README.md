@@ -53,7 +53,7 @@ R1's router ID is 10.10.3.1 (highest loopback). R3 has no loopback, so its route
 
 ### R1
 
-![R1 BGP config](screenshots/04-r1-bgp-config.png)
+![R1 BGP config](screenshots/16-R1-secbgp.png)
 
 ```
 router bgp 65001
