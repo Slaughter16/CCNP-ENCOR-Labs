@@ -104,7 +104,7 @@ See the R1 and R3 configs above. Each side has `ebgp-multihop 255` on its neighb
 
 ### 3. The session comes up
 
-![Handshake capture](screenshots/06-handshake-capture.png)
+![Handshake capture](screenshots/5-R1-bgp-multihop.png)
 
 R1's connection attempt at 71.89s is refused with RST, ACK. At 79.54s R3 opens its own connection to port 179 and the exchange completes: SYN, SYN-ACK, ACK, then OPEN in both directions, KEEPALIVEs, and UPDATE messages.
 
