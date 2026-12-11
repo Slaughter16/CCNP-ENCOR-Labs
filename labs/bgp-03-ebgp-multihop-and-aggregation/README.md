@@ -108,7 +108,7 @@ See the R1 and R3 configs above. Each side has `ebgp-multihop 255` on its neighb
 
 R1's connection attempt at 71.89s is refused with RST, ACK. At 79.54s R3 opens its own connection to port 179 and the exchange completes: SYN, SYN-ACK, ACK, then OPEN in both directions, KEEPALIVEs, and UPDATE messages.
 
-![TTL 255](screenshots\18-TTL.png)
+![TTL 255](screenshots/18-TTL.png)
 
 The IP header on a BGP packet from R3 shows Time to Live: 255, which is what `ebgp-multihop 255` sets on outgoing packets.
 
