@@ -123,7 +123,7 @@ Both sides show the neighbor Established. R1 received 0 prefixes from R3, and R3
 
 `*>` marks the /22 as valid and best, and it is the only prefix advertised. The three /24s are `s>`: suppressed, so they stay in R1's table but are not sent to R3.
 
-![R1 Null0 route](screenshots/15-R1-sh-null0.png)
+![R1 Null0 route](screenshots/12-ip-routetoR1-IPs.png)
 
 R1 installs the aggregate as a locally generated route pointing to Null0. Traffic to addresses inside the /22 that no specific route covers is dropped there.
 
