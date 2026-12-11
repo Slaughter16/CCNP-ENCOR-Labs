@@ -22,6 +22,7 @@
 ## Topology
 
 ![ Topology ](screenshots/19-toplogy.png)
+
 R1 (AS 65001) and R3 (AS 65004) are separated by R2, which runs no BGP and has no AS of its own.
 
 ## Addressing
