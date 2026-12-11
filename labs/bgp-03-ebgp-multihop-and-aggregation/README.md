@@ -145,7 +145,7 @@ R2 has no route to the 10.10 networks. BGP never told it about them because R2 d
 
 ### 7. The fix
 
-![R2 static route](screenshots/15-r2-static-route.png)
+![R2 static route](screenshots/10-iproute-fixed-R2.png)
 
 After adding the static route on R2, the routing table shows 10.10.0.0/22 via 192.168.12.4.
 
