@@ -112,8 +112,8 @@ R1's connection attempt at 71.89s is refused with RST, ACK. At 79.54s R3 opens i
 
 The IP header on a BGP packet from R3 shows Time to Live: 255, which is what `ebgp-multihop 255` sets on outgoing packets.
 
-![R1 summary](screenshots/08-r1-bgp-summary.png)
-![R3 summary](screenshots/09-r3-bgp-summary.png)
+![R1 summary](screenshots/13-bgpsummary-R1.png)
+![R3 summary](screenshots/14-bgpsummary-R3.png)
 
 Both sides show the neighbor Established. R1 received 0 prefixes from R3, and R3 received 1 prefix from R1.
 
