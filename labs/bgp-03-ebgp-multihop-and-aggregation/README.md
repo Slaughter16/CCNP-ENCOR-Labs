@@ -68,7 +68,7 @@ router bgp 65001
 
 ### R3
 
-![R3 BGP config](screenshots/05-r3-bgp-config.png)
+![R3 BGP config](screenshots/20-r3-bgp-config.png)
 
 ```
 router bgp 65004
