@@ -135,11 +135,11 @@ R3's route to 10.10.0.0/22 is learned over eBGP with next hop 192.168.12.4. Mult
 
 ### 6. The failure: the route is in the table but the ping fails
 
-![R3 table and failed ping](screenshots/13-r3-has-route-ping-fails.png)
+![R3 table and failed ping](screenshots/9-R3-pingfail.png)
 
 R3's BGP table has the /22, but `ping 10.10.1.1` returns `U.U.U` and the traceroute ends with `!H` at 192.168.21.3 (R2).
 
-![R2 no route](screenshots/14-r2-no-route.png)
+![R2 no route](screenshots/8-R2-ip-route-fail.png)
 
 R2 has no route to the 10.10 networks. BGP never told it about them because R2 does not run BGP.
 
