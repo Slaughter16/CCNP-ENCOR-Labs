@@ -24,7 +24,7 @@
 
 ## Topology
 
-![Topology](screenshots/01-topology.png)
+![Topology](screenshots/02-top.png)
 
 AS 65001 (R1, R2, R3) connects through R3 to ISP1 (AS 65002) and ISP2 (AS 65004). Both ISPs also connect to INET (AS 65003), which is the destination network.
 
