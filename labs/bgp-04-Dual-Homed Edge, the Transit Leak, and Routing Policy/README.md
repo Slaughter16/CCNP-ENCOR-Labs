@@ -152,7 +152,7 @@ router bgp 65003
 
 On R3: `show ip bgp`
 
-![R3 baseline table](screenshots/02-baseline-r3-bgp-table.png)
+![R3 baseline table](screenshots/03-sh-bgp-r3.png)
 
 Each INET prefix has two paths: through ISP1 (AS path 65002 65003, next hop 198.51.100.2) and through ISP2 (65004 65003, next hop 198.51.100.6). Both have LocPrf 100, weight 0, and the same AS-path length, so R3 picks between them on a tiebreaker instead of on policy.
 
