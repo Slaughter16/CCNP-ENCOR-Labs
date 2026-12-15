@@ -172,7 +172,7 @@ clear ip bgp 198.51.100.6 soft in
 
 Then `clear ip bgp 198.51.100.6 soft in`, and `show ip bgp` on R3:
 
-![LocPref on R3](screenshots/03-locpref-r3-table.png)
+![LocPref on R3](screenshots/04-sh-bgp-r3-localpref.png)
 
 The ISP2 paths now show LocPrf 200 and are marked best (`>`). The ISP1 paths stay at 100.
 
