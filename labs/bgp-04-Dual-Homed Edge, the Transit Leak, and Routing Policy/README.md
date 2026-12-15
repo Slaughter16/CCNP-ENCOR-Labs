@@ -178,13 +178,13 @@ The ISP2 paths now show LocPrf 200 and are marked best (`>`). The ISP1 paths sta
 
 On R1: `show ip bgp`
 
-![LocPref on R1](screenshots/04-locpref-r1-table.png)
+![LocPref on R1](screenshots/05-sh-ip-bgp-R1.png)
 
 R1 shows the same 172.16.x.x routes with LocPrf 200, AS path 65004 65003, and next hop 3.3.3.3. LocPref travels in iBGP, so setting it once on R3 applies to the whole AS. The next hop is R3's loopback because of `next-hop-self`.
 
 On R1: `traceroute 172.16.10.1 source 10.10.1.1`
 
-![Traceroute via ISP2](screenshots/05-locpref-traceroute.png)
+![Traceroute via ISP2](screenshots/06-R1-traceroute.png)
 
 Traffic goes R2, R3, then 198.51.100.6 (ISP2), then on to 172.16.10.1. It uses ISP2, as the policy says.
 
