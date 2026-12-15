@@ -74,7 +74,7 @@ AS 65001 (R1, R2, R3) connects through R3 to ISP1 (AS 65002) and ISP2 (AS 65004)
 
 ### R3 (final)
 
-![R3 BGP config](screenshots/14-r3-bgp-config.png)
+![R3 BGP config](screenshots/01-bgp-R3.png)
 
 ```
 ip prefix-list RANGE-FILTER seq 5 permit 172.16.0.0/16 ge 16 le 22
