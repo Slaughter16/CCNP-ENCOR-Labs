@@ -161,10 +161,13 @@ Each INET prefix has two paths: through ISP1 (AS path 65002 65003, next hop 198.
 On R3:
 
 ```
-route-map ISP2-IN permit 10
+route-map RM-SET-LOCALPREF permit 10
  set local-preference 200
 router bgp 65001
- neighbor 198.51.100.6 route-map ISP2-IN in
+ address-family ipv4
+  neighbor 198.51.100.6 route-map RM-SET-LOCALPREF in
+end
+clear ip bgp 198.51.100.6 soft in
 ```
 
 Then `clear ip bgp 198.51.100.6 soft in`, and `show ip bgp` on R3:
