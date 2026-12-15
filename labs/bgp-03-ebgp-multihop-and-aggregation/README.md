@@ -175,5 +175,4 @@ R3 had the 10.10.0.0/22 route in its BGP table, but pings to 10.10.1.1 failed. T
 
 | Folder | Contents |
 |--------|----------|
-| `configs/` | Final running configs, `R1.cfg` to `R3.cfg` |
 | `screenshots/` | Topology, Wireshark captures, and `show` output |
