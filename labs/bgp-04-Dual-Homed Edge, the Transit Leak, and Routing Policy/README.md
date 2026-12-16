@@ -184,7 +184,7 @@ R1 shows the same 172.16.x.x routes with LocPrf 200, AS path 65004 65003, and ne
 
 On R1: `traceroute 172.20.1.1 source loopback 0`
 
-![Traceroute via ISP2](screenshots/06-R1-traceroute.png)
+![Traceroute via ISP2](screenshots/07-sh-ip-bgp-leak.png)
 
 Traffic goes R2, R3, then 198.51.100.6 (ISP2), then on to 172.16.10.1. It uses ISP2, as the policy says.
 
