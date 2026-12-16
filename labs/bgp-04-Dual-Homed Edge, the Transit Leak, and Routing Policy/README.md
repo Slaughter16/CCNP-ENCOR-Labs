@@ -208,13 +208,10 @@ On R3:
 
 ```
 ip as-path access-list 1 permit ^$
-route-map ISP1-OUT permit 10
- match as-path 1
-route-map ISP2-OUT permit 10
- match as-path 1
 router bgp 65001
- neighbor 198.51.100.2 route-map ISP1-OUT out
- neighbor 198.51.100.6 route-map ISP2-OUT out
+ address-family ipv4
+  neighbor 198.51.100.2 filter-list 1 out
+  neighbor 198.51.100.6 filter-list 1 out
 ```
 
 ![Fix config](screenshots/08-leak-fix-config.png)
