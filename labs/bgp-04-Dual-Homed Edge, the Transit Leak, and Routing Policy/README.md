@@ -194,13 +194,13 @@ On R3: `show ip bgp neighbors 198.51.100.2 advertised-routes`
 
 ![R3 advertising to ISP1](screenshots/07-sh-ip-bgp-leak.png)
 
-R3 is sending ISP1 not only 10.10.1.0/24 (mine) but also INET's 172.16.x.x prefixes, which it learned from ISP2.
+R3 is advertising to ISP1 more than my own loopbacks (1.1.1.1/32, 2.2.2.2/32, 3.3.3.3/32). It is also sending routes it learned from ISP2 (AS 65004): 5.5.5.5/32, 6.6.6.6/32, and INET's 172.20.1.0/24, 172.20.2.0/25, and 172.20.3.0/26.
 
-On ISP1: `show ip bgp 172.16.0.0`
+On ISP1: `show ip bgp 5.5.5.5`
 
 ![ISP1 sees the leaked path](screenshots/07-leak-before-isp1.png)
 
-ISP1 has two paths to 172.16.0.0/16. The best is the direct one from INET (AS path 65003). The other has AS path 65001 65004 65003, so ISP1 could reach INET through my network and ISP2. That path should not exist.
+ISP1 has two paths to 5.5.5.5/32. The best is the direct one from INET (AS path 65003). The other has AS path 65001 65004 65003, so ISP1 could reach INET through my network and ISP2. That path should not exist.
 
 ### 4. The fix: outbound AS-path filter
 
