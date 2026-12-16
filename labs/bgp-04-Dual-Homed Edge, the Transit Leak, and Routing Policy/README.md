@@ -198,7 +198,7 @@ R3 is advertising to ISP1 more than my own loopbacks (1.1.1.1/32, 2.2.2.2/32, 3.
 
 On ISP1: `show ip bgp 5.5.5.5`
 
-![ISP1 sees the leaked path](screenshots/07-leak-before-isp1.png)
+![ISP1 sees the leaked path](screenshots/08-ISP1-sh-5.png)
 
 ISP1 has two paths to 5.5.5.5/32. The best is the direct one from INET (AS path 65003). The other has AS path 65001 65004 65003, so ISP1 could reach INET through my network and ISP2. That path should not exist.
 
