@@ -182,7 +182,7 @@ On R1: `show ip bgp`
 
 R1 shows the same 172.16.x.x routes with LocPrf 200, AS path 65004 65003, and next hop 3.3.3.3. LocPref travels in iBGP, so setting it once on R3 applies to the whole AS. The next hop is R3's loopback because of `next-hop-self`.
 
-On R1: `traceroute 172.16.10.1 source 10.10.1.1`
+On R1: `traceroute 172.20.1.1 source loopback 0`
 
 ![Traceroute via ISP2](screenshots/06-R1-traceroute.png)
 
