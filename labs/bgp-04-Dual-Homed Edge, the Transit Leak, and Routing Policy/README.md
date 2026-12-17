@@ -222,50 +222,76 @@ On R3: `show ip bgp neighbors 198.51.100.2 advertised-routes`
 
 ![R3 advertising after fix](screenshots/10-sh-neighbors-afterfix.png)
 
-R3 now advertises only 10.10.1.0/24, the one prefix that starts in AS 65001. `^$` matches an empty AS path, which belongs only to routes my AS originates.
+R3 now advertises only 1.1.1.1/32, 2.2.2.2/32, and 3.3.3.3/32. These routes have an empty AS path, which `^$` matches, and every route learned from an ISP carries that ISP's AS number, so the filter blocks it.
 
-On ISP1: `show ip bgp 172.16.0.0`
+On ISP1: `show ip bgp 5.5.5.5`
 
 ![ISP1 after fix](screenshots/10-leak-after-isp1.png)
 
-The leaked path is gone and ISP1 has only the direct path from INET.
+The `65001 65004 65003` path is gone, and ISP1 has only the direct path from INET.
 
 ### 5. AS-path prepending
 
-On R3, add to the ISP1 outbound route-map:
+On INET, before any prepending: `show ip bgp 1.1.1.1`
 
-```
-route-map ISP1-OUT permit 10
- set as-path prepend 65001 65001 65001
-```
+![Before prepending](screenshots/11-prepend-before-inet.png)
 
-Then `clear ip bgp 198.51.100.2 soft out`, and on INET: `show ip bgp 10.10.1.0`
-
-![Prepending seen from INET](screenshots/11-prepend-inet.png)
-
-INET has two paths to 10.10.1.0/24. Through ISP2 the AS path is 65004 65001. Through ISP1 it is 65002 65001 65001 65001 65001, which is longer, so INET prefers ISP2 for traffic coming back to me.
-
-### 6. Range-based prefix filtering (ge/le)
+INET has two paths to R1's loopback, through ISP1 and through ISP2, with AS paths of the same length (65002 65001 and 65004 65001).
 
 On R3:
 
 ```
-ip prefix-list RANGE-FILTER seq 5 permit 172.16.0.0/16 ge 16 le 22
-route-map ISP1-IN permit 10
- match ip address prefix-list RANGE-FILTER
-route-map ISP2-IN permit 10
- match ip address prefix-list RANGE-FILTER
+ip prefix-list PL-OUR-NETS seq 5 permit 1.1.1.1/32
+ip prefix-list PL-OUR-NETS seq 10 permit 2.2.2.2/32
+ip prefix-list PL-OUR-NETS seq 15 permit 3.3.3.3/32
+route-map RM-PREPEND-ISP1 permit 10
+ match ip address prefix-list PL-OUR-NETS
+ set as-path prepend 65001 65001 65001
+route-map RM-PREPEND-ISP1 permit 20
 router bgp 65001
- neighbor 198.51.100.2 route-map ISP1-IN in
+ address-family ipv4
+  neighbor 198.51.100.2 route-map RM-PREPEND-ISP1 out
 ```
 
-![Prefix-list and route-maps](screenshots/12-prefix-list-config.png)
+![Prepend config](screenshots/12-prepend-config.png)
+
+Then `clear ip bgp 198.51.100.2 soft out`, and on INET: `show ip bgp 1.1.1.1`
+
+![After prepending](screenshots/13-prepend-after-inet.png)
+
+[CHECK: the ISP1 path now shows 65002 followed by 65001 four times, and the ISP2 path is unchanged at 65004 65001. INET prefers the shorter ISP2 path.]
+
+Sequence 10 matches my three loopbacks and adds my AS number three extra times. Sequence 20 has no match, so it passes everything else unchanged. Without it, the route-map's implicit deny would drop every route not matched by sequence 10.
+
+### 6. Range-based prefix filtering (ge/le)
+
+On R3, before the filter: `show ip bgp`
+
+![Before range filter](screenshots/14-range-filter-before-r3.png)
+
+R3 has INET's 172.20.1.0/24, 172.20.2.0/25, and 172.20.3.0/26, all learned from ISP2 with LocPrf 200.
+
+On R3:
+
+```
+ip prefix-list PL-INET-RANGES seq 5 permit 172.20.0.0/16 le 24
+ip prefix-list PL-INET-RANGES seq 10 deny 172.20.0.0/16 ge 25
+ip prefix-list PL-INET-RANGES seq 15 permit 0.0.0.0/0 le 32
+router bgp 65001
+ address-family ipv4
+  neighbor 198.51.100.2 prefix-list PL-INET-RANGES in
+  neighbor 198.51.100.6 prefix-list PL-INET-RANGES in
+```
+
+![Prefix-list config](screenshots/15-prefix-list-config.png)
 
 Then `clear ip bgp * soft in`, and on R3: `show ip bgp`
 
-![Range filter result](screenshots/13-range-filter-r3.png)
+![After range filter](screenshots/16-range-filter-after-r3.png)
 
-Only 172.16.0.0/16 remains, with a path through each ISP. The /24s (172.16.10.0 and 172.16.20.0) are gone. `ge 16 le 22` permits lengths from /16 to /22 inside 172.16.0.0/16, so the aggregate passes and the more specific /24s are denied. LocPrf 200 on the ISP2 path still applies, because the same route-map sets it.
+[CHECK: 172.20.1.0/24 remains, and 172.20.2.0/25 and 172.20.3.0/26 are gone.]
+
+Sequence 5 permits anything inside 172.20.0.0/16 from /16 down to /24. Sequence 10 denies anything inside it that is /25 or longer. Sequence 15 lets every other prefix through (the loopbacks, for example), because a prefix-list ends with an implicit deny..
 
 ## What broke
 
