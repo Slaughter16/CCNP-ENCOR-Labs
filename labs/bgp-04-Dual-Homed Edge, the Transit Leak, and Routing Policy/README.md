@@ -214,7 +214,7 @@ router bgp 65001
   neighbor 198.51.100.6 filter-list 1 out
 ```
 
-![Fix config](screenshots/08-leak-fix-config.png)
+![Fix config](screenshots/09-filter-list.png)
 
 Then `clear ip bgp 198.51.100.2 soft out` and `clear ip bgp 198.51.100.6 soft out`.
 
