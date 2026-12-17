@@ -226,7 +226,7 @@ R3 now advertises only 1.1.1.1/32, 2.2.2.2/32, and 3.3.3.3/32. These routes have
 
 On ISP1: `show ip bgp 5.5.5.5`
 
-![ISP1 after fix](screenshots/10-leak-after-isp1.png)
+![ISP1 after fix](screenshots/11-sh-ipbgp-5.png)
 
 The `65001 65004 65003` path is gone, and ISP1 has only the direct path from INET.
 
