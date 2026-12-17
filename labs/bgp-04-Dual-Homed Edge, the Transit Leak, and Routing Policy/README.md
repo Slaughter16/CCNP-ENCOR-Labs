@@ -234,7 +234,7 @@ The `65001 65004 65003` path is gone, and ISP1 has only the direct path from INE
 
 On INET, before any prepending: `show ip bgp 1.1.1.1`
 
-![Before prepending](screenshots/11-prepend-before-inet.png)
+![Before prepending](screenshots/12-sh-inet-shbgp5.png)
 
 INET has two paths to R1's loopback, through ISP1 and through ISP2, with AS paths of the same length (65002 65001 and 65004 65001).
 
