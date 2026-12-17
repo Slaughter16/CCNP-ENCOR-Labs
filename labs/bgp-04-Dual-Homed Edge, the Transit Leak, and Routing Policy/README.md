@@ -220,7 +220,7 @@ Then `clear ip bgp 198.51.100.2 soft out` and `clear ip bgp 198.51.100.6 soft ou
 
 On R3: `show ip bgp neighbors 198.51.100.2 advertised-routes`
 
-![R3 advertising after fix](screenshots/09-leak-after-r3-advertised.png)
+![R3 advertising after fix](screenshots/10-sh-neighbors-afterfix.png)
 
 R3 now advertises only 10.10.1.0/24, the one prefix that starts in AS 65001. `^$` matches an empty AS path, which belongs only to routes my AS originates.
 
