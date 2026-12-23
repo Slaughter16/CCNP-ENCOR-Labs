@@ -257,7 +257,9 @@ router bgp 65001
 
 Then `clear ip bgp 198.51.100.2 soft out`, and on INET: `show ip bgp 1.1.1.1`
 
-![After prepending](screenshots/13-prepend-after-inet.png)
+![After prepending](screenshots/14-ISP1-prepend.png)
+![After prepending](screenshots/15-ISP2-prepend.png)
+
 
 [CHECK: the ISP1 path now shows 65002 followed by 65001 four times, and the ISP2 path is unchanged at 65004 65001. INET prefers the shorter ISP2 path.]
 
