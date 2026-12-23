@@ -270,7 +270,7 @@ Sequence 10 matches my three loopbacks and adds my AS number three extra times. 
 
 On R3, before the filter: `show ip bgp`
 
-![Before range filter](screenshots/14-range-filter-before-r3.png)
+![Before range filter](screenshots/16-sh-ip-bgp-ISP2.png)
 
 R3 has INET's 172.20.1.0/24, 172.20.2.0/25, and 172.20.3.0/26, all learned from ISP2 with LocPrf 200.
 
