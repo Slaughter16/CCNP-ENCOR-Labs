@@ -258,6 +258,7 @@ router bgp 65001
 Then `clear ip bgp 198.51.100.2 soft out`, and on INET: `show ip bgp 1.1.1.1`
 
 ![After prepending](screenshots/14-ISP1-prepend.png)
+
 ![After prepending](screenshots/15-ISP2-prepend.png)
 
 
