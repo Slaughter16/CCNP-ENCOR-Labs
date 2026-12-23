@@ -290,7 +290,7 @@ router bgp 65001
 
 Then `clear ip bgp * soft in`, and on R3: `show ip bgp`
 
-![After range filter](screenshots/16-range-filter-after-r3.png)
+![After range filter](screenshots/18-after-prefixlist.png)
 
 [CHECK: 172.20.1.0/24 remains, and 172.20.2.0/25 and 172.20.3.0/26 are gone.]
 
