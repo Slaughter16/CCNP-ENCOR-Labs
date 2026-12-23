@@ -253,7 +253,7 @@ router bgp 65001
   neighbor 198.51.100.2 route-map RM-PREPEND-ISP1 out
 ```
 
-![Prepend config](screenshots/12-prepend-config.png)
+![Prepend config](screenshots/13-prepend-config.png)
 
 Then `clear ip bgp 198.51.100.2 soft out`, and on INET: `show ip bgp 1.1.1.1`
 
