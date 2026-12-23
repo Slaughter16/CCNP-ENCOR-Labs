@@ -286,7 +286,7 @@ router bgp 65001
   neighbor 198.51.100.6 prefix-list PL-INET-RANGES in
 ```
 
-![Prefix-list config](screenshots/15-prefix-list-config.png)
+![Prefix-list config](screenshots/17-R3-prefix-list.png)
 
 Then `clear ip bgp * soft in`, and on R3: `show ip bgp`
 
